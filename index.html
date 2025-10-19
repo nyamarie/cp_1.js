@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive Feedback Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Clicks on the background shouldn't affect the form -->
+  <main id="page-background" aria-label="Background">
+    <section class="container" aria-labelledby="formTitle">
+      <h1 id="formTitle">Feedback</h1>
+
+      <form id="feedback-form" novalidate>
+        <div class="field" data-field>
+          <label for="name">Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            maxlength="60"
+            autocomplete="name"
+            data-tooltip="Tell us what to call you (max 60 chars)."
+            placeholder="Your name"
+            required
+          />
+          <div class="meta">
+            <span class="counter" data-counter-for="name">0 / 60</span>
+            <span class="error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field" data-field>
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            maxlength="100"
+            autocomplete="email"
+            data-tooltip="We’ll only use this to display your feedback author."
+            placeholder="you@example.com"
+            required
+          />
+          <div class="meta">
+            <span class="counter" data-counter-for="email">0 / 100</span>
+            <span class="error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="field" data-field>
+          <label for="comments">Comments</label>
+          <textarea
+            id="comments"
+            name="comments"
+            maxlength="300"
+            rows="5"
+            data-tooltip="Share your thoughts (max 300 chars). Press Ctrl+Enter to submit."
+            placeholder="Type your feedback here…"
+            required
+          ></textarea>
+          <div class="meta">
+            <span class="counter" data-counter-for="comments">0 / 300</span>
+            <span class="error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit Feedback</button>
+      </form>
+    </section>
+
+    <section class="container">
+      <h2>Submitted Feedback</h2>
+      <div id="feedback-display" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- Single reusable tooltip (positioned via mousemove) -->
+  <div id="tooltip" role="tooltip" hidden></div>
+
+  <script src="cp_1.js" defer></script>
+</body>
+</html>
